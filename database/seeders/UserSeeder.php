@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
     public function run()
     {
         // Admin
-        User::create([
+        User::firstOrCreate([
             'name' => 'Admin LMS',
             'email' => 'admin@lms.com',
             'password' => Hash::make('password'),
@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
         ]);
 
         // Tutor
-        User::create([
+        User::firstOrCreate([
             'name' => 'Budi Tutor',
             'email' => 'tutor@lms.com',
             'password' => Hash::make('password'),
@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
         ]);
 
         // Siswa
-        User::create([
+        User::firstOrCreate([
             'name' => 'Ani Siswa',
             'email' => 'siswa@lms.com',
             'password' => Hash::make('password'),
