@@ -9,14 +9,21 @@ use Illuminate\Support\Facades\Storage;
 
 class MateriController extends Controller
 {
-    public function store(Request $request, $sesi_id)
+   public function store(Request $request, $sesi_id)
     {
+        // Hanya Admin
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Hanya admin yang dapat menambahkan materi.');
+        }
+
         $request->validate([
             'judul' => 'required|string|max:150',
             'deskripsi' => 'nullable|string',
             'tipe' => 'required|in:file,video,link',
-            'file' => 'nullable|file|max:20480', // max 20MB
+            'file' => 'nullable|file|max:20480',
             'link_url' => 'nullable|url',
+            'judul_tugas' => 'nullable|string|max:150',
+            'deskripsi_tugas' => 'nullable|string',
         ]);
 
         $sesi = SesiLes::findOrFail($sesi_id);
@@ -36,16 +43,31 @@ class MateriController extends Controller
             $data['link_url'] = $request->link_url;
         }
 
-        Materi::create($data);
+        $materi = Materi::create($data);
+
+        // Buat tugas otomatis jika diisi
+        if ($request->filled('judul_tugas')) {
+            \App\Models\Tugas::create([
+                'sesi_id' => $sesi_id,
+                'materi_id' => $materi->id,
+                'judul' => $request->judul_tugas,
+                'deskripsi' => $request->deskripsi_tugas,
+                'deadline' => now(), // sementara: isi now() karena kolom deadline NOT NULL
+            ]);
+        }
 
         return back()->with('success', 'Materi berhasil ditambahkan.');
     }
 
     public function destroy($id)
     {
+        // Hanya Admin
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Hanya admin yang dapat menghapus materi.');
+        }
+
         $materi = Materi::findOrFail($id);
 
-        // Hapus file dari storage kalau ada
         if ($materi->file_path && Storage::disk('public')->exists($materi->file_path)) {
             Storage::disk('public')->delete($materi->file_path);
         }

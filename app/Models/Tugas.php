@@ -9,7 +9,7 @@ class Tugas extends Model
 {
     use HasFactory;
     protected $table = 'tugas';
-    protected $fillable = ['sesi_id', 'judul', 'deskripsi', 'deadline'];
+    protected $fillable = ['sesi_id', 'materi_id', 'judul', 'deskripsi', 'deadline'];
 
     public function sesi()
     {
@@ -19,5 +19,10 @@ class Tugas extends Model
     public function pengumpulan()
     {
         return $this->hasMany(PengumpulanTugas::class, 'tugas_id');
+    }
+
+    public function materi()
+    {
+        return $this->belongsTo(Materi::class, 'materi_id');
     }
 }

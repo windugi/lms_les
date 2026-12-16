@@ -30,7 +30,17 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
         $request->session()->regenerate();
+        if (auth()->user()->role === 'siswa') {
+            $grupIds = \App\Models\GrupSiswa::where('siswa_id', auth()->id())->pluck('grup_id');
+            $sesiHariIni = \App\Models\SesiLes::with('aksesKey')
+                ->whereIn('grup_id', $grupIds)
+                ->whereDate('tanggal', now()->toDateString())
+                ->get();
 
+            foreach ($sesiHariIni as $sesi) {
+                \App\Models\AksesKey::ensureForSesi($sesi);
+            }
+        }
         // Redirect sesuai role
         $role = auth()->user()->role;
         

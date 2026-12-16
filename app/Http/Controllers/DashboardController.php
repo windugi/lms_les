@@ -75,11 +75,49 @@ class DashboardController extends Controller
 
     public function tutor()
     {
-        return view('dashboard.tutor');
+        $user = auth()->user();
+        $grupIds = \App\Models\Grup::where('tutor_id', $user->id)->pluck('id');
+
+        $sesiHariIni = \App\Models\SesiLes::with(['grup.paket', 'tutorUtama'])
+            ->where(function($q) use ($user) {
+                $q->where('tutor_id', $user->id)
+                ->orWhere('tutor_pengganti_id', $user->id);
+            })
+            ->whereDate('tanggal', now()->toDateString())
+            ->orderBy('jam_mulai')
+            ->get();
+
+        $totalGrup = \App\Models\Grup::where('tutor_id', $user->id)->count();
+        $totalSesi = \App\Models\SesiLes::where('tutor_id', $user->id)
+            ->orWhere('tutor_pengganti_id', $user->id)
+            ->count();
+        $totalSiswa = \App\Models\GrupSiswa::whereIn('grup_id', $grupIds)->count();
+        $sesiSelesai = \App\Models\SesiLes::where(function($q) use ($user) {
+            $q->where('tutor_id', $user->id)->orWhere('tutor_pengganti_id', $user->id);
+        })->where('status', 'selesai')->count();
+
+        return view('dashboard.tutor', compact(
+            'sesiHariIni', 'totalGrup', 'totalSesi', 'totalSiswa', 'sesiSelesai'
+        ));
     }
 
-    public function siswa()
+   public function siswa()
     {
-        return view('dashboard.siswa');
+        $siswaId = auth()->id();
+        $grupIds = \App\Models\GrupSiswa::where('siswa_id', $siswaId)->pluck('grup_id');
+
+        $sesiHariIni = \App\Models\SesiLes::with(['grup.paket', 'aksesKey'])
+            ->whereIn('grup_id', $grupIds)
+            ->whereDate('tanggal', now()->toDateString())
+            ->orderBy('jam_mulai')
+            ->get();
+
+        $totalSisaSesi = \App\Models\GrupSiswa::where('siswa_id', $siswaId)->sum(\DB::raw('total_sesi - sesi_terpakai'));
+        $totalKehadiran = \App\Models\Kehadiran::where('siswa_id', $siswaId)->where('status', 'hadir')->count();
+        $totalTugasDikumpul = \App\Models\PengumpulanTugas::where('siswa_id', $siswaId)->count();
+
+        return view('dashboard.siswa', compact(
+            'sesiHariIni', 'totalSisaSesi', 'totalKehadiran', 'totalTugasDikumpul'
+        ));
     }
 }

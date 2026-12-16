@@ -15,4 +15,9 @@ class Materi extends Model
     {
         return $this->belongsTo(SesiLes::class, 'sesi_id');
     }
+
+    public function tugas()
+    {
+        return $this->hasOne(Tugas::class, 'materi_id');
+    }
 }

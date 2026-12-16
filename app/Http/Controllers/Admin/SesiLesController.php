@@ -76,23 +76,31 @@ class SesiLesController extends Controller
     public function show($id)
     {
         $sesi = SesiLes::with([
-            'grup.paket',
-            'tutorUtama',
-            'tutorPengganti',
-            'aksesKey',
-            'kehadiran.siswa'
-        ])->findOrFail($id);
-
-        // Ambil semua anggota grup sesi ini
-        $anggota = \App\Models\GrupSiswa::with('siswa')
-            ->where('grup_id', $sesi->grup_id)
-            ->get();
-        $sesi = SesiLes::with([
             'grup.paket', 'tutorUtama', 'tutorPengganti',
             'aksesKey', 'kehadiran.siswa', 'materi'
         ])->findOrFail($id);
-        
-        return view('admin.sesi.show', compact('sesi', 'anggota'));
+
+        $user = auth()->user();
+
+        // Proteksi akses
+        if ($user->role === 'tutor') {
+            if ($sesi->tutor_id != $user->id && $sesi->tutor_pengganti_id != $user->id) {
+                abort(403, 'Anda bukan tutor sesi ini.');
+            }
+        } elseif ($user->role === 'siswa') {
+            // Nanti: cek anggota grup + kehadiran
+            abort(403, 'Akses siswa belum diaktifkan.');
+        }
+
+        $anggota = \App\Models\GrupSiswa::with('siswa')
+            ->where('grup_id', $sesi->grup_id)
+            ->get();
+
+        $kehadiranTutor = \App\Models\KehadiranTutor::where('sesi_id', $sesi->id)
+            ->where('tutor_id', $user->id)
+            ->first();
+
+        return view('admin.sesi.show', compact('sesi', 'anggota', 'kehadiranTutor'));
     }
     public function update(Request $request, $id)
     {

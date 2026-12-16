@@ -15,4 +15,20 @@ class AksesKey extends Model
     {
         return $this->belongsTo(SesiLes::class, 'sesi_id');
     }
+
+    public static function ensureForSesi($sesi)
+    {
+        if ($sesi->aksesKey) return $sesi->aksesKey;
+
+        $waktuSesi = \Carbon\Carbon::parse($sesi->tanggal . ' ' . $sesi->jam_mulai)->subMinutes(30);
+        if (now()->gte($waktuSesi)) {
+            return self::create([
+                'sesi_id' => $sesi->id,
+                'kode' => strtoupper(\Illuminate\Support\Str::random(6)),
+                'created_by' => $sesi->tutor_id,
+                'expired_at' => \Carbon\Carbon::parse($sesi->tanggal)->endOfDay(),
+            ]);
+        }
+        return null;
+    }
 }

@@ -1,4 +1,5 @@
 <?php
+// require __DIR__.'/auth.php';
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;

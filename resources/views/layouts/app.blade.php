@@ -38,6 +38,10 @@
                                 <span class="text-lg">👤</span>
                                 <span x-show="sidebarOpen" class="ml-3 text-sm">User</span>
                             </a>
+                            <a href="{{ route('materi-mapel.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('materi-mapel.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">📘</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Materi Mapel</span>
+                            </a>
                             <a href="{{ route('mapel.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('mapel.*') ? 'bg-gray-700' : '' }}">
                                 <span class="text-lg">📚</span>
                                 <span x-show="sidebarOpen" class="ml-3 text-sm">Mapel</span>
@@ -70,10 +74,42 @@
                                 <span class="text-lg">📊</span>
                                 <span x-show="sidebarOpen" class="ml-3 text-sm">Dashboard</span>
                             </a>
+                            <a href="{{ route('tutor.schedule.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('tutor.schedule.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">🗓️</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Schedule</span>
+                            </a>
+                            <a href="{{ route('tutor.curriculum.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('tutor.curriculum.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">📘</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Curriculum</span>
+                            </a>
+                            <a href="{{ route('tutor.kelas.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('tutor.kelas.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">🏫</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Kelas Saya</span>
+                            </a>
+                            <a href="{{ route('tutor.siswa.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('tutor.siswa.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">👥</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Siswa Saya</span>
+                            </a>
+                            <a href="{{ route('tutor.kehadiran.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('tutor.kehadiran.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">📋</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Kehadiran</span>
+                            </a>
+                            <a href="{{ route('tutor.report.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('tutor.report.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">📝</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Report Bulanan</span>
+                            </a>
                         @else
                             <a href="{{ route('siswa.dashboard') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('siswa.dashboard') ? 'bg-gray-700' : '' }}">
                                 <span class="text-lg">📊</span>
                                 <span x-show="sidebarOpen" class="ml-3 text-sm">Dashboard</span>
+                            </a>
+                            <a href="{{ route('siswa.sesi.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('siswa.sesi.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">🗓️</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Sesi Saya</span>
+                            </a>
+                            <a href="{{ route('siswa.laporan.index') }}" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700 {{ request()->routeIs('siswa.laporan.*') ? 'bg-gray-700' : '' }}">
+                                <span class="text-lg">📝</span>
+                                <span x-show="sidebarOpen" class="ml-3 text-sm">Laporan Saya</span>
                             </a>
                         @endif
                     @endauth
@@ -108,10 +144,10 @@
                     </div>
 
                     <!-- Info User -->
-                    <div class="flex items-center gap-2">
-                        <span class="text-sm text-gray-600">{{ Auth::user()->name ?? '' }}</span>
-                        <span class="text-xs bg-gray-200 px-2 py-1 rounded capitalize">{{ Auth::user()->role ?? '' }}</span>
-                    </div>
+                  <div class="flex items-center gap-3">
+                    <a href="{{ route('profile.edit') }}" class="text-sm text-gray-600 hover:text-gray-900">{{ Auth::user()->name ?? '' }}</a>
+                    <span class="text-xs bg-gray-200 px-2 py-1 rounded capitalize">{{ Auth::user()->role ?? '' }}</span>
+                </div>
                 </header>
 
                 <!-- KONTEN -->
