@@ -9,10 +9,10 @@ return new class extends Migration
     public function up()
     {
         Schema::table('grup', function (Blueprint $table) {
-            $table->enum('hari_1', ['senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu', 'minggu'])->nullable()->after('kapasitas');
-            $table->enum('hari_2', ['senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu', 'minggu'])->nullable()->after('hari_1');
-            $table->time('jam_mulai')->nullable()->after('hari_2');
-            $table->time('jam_selesai')->nullable()->after('jam_mulai');
+            $table->enum('hari_1', ['senin','selasa','rabu','kamis','jumat','sabtu','minggu'])->nullable();
+            $table->enum('hari_2', ['senin','selasa','rabu','kamis','jumat','sabtu','minggu'])->nullable();
+            $table->time('jam_mulai')->nullable();
+            $table->time('jam_selesai')->nullable();
         });
     }
 
